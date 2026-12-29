@@ -4,7 +4,7 @@ from aiohttp import web
 API_KEY = os.environ["MY_APP_API_KEY"]
 GH_TOKEN = os.environ["MY_CODESPACE_TOKEN"]
 CS_NAME = os.environ["CODESPACE_NAME"]
-IDLE_SECONDS = int(os.environ.get("IDLE_SECONDS", "45"))
+IDLE_SECONDS = int(os.environ.get("IDLE_SECONDS", "90"))
 OLLAMA = "http://127.0.0.1:11434"
 last_activity = time.time()
 inflight = 0

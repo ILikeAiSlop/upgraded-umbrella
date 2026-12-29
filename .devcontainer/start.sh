@@ -8,4 +8,14 @@ nohup ollama serve > /tmp/ollama.log 2>&1 &
 nohup python proxy.py > /tmp/proxy.log 2>&1 &
 ( for i in $(seq 1 100); do curl -s localhost:11434/api/tags >/dev/null && break; sleep 0.3; done
   curl -s localhost:11434/api/generate -d "{\"model\":\"$MODEL\",\"keep_alive\":-1}" >/dev/null ) &
-( sleep 10; GH_TOKEN="$MY_CODESPACE_TOKEN" gh codespace ports visibility 8000:public -c "$CODESPACE_NAME" ) &
+(
+  for attempt in $(seq 1 60); do
+    if GH_TOKEN="$MY_CODESPACE_TOKEN" gh codespace ports visibility 8000:public \
+       -c "$CODESPACE_NAME"; then
+      echo "Port 8000 is public."
+      exit 0
+    fi
+    sleep 10
+  done
+  echo "Timed out waiting to make port 8000 public."
+) >/tmp/make-port-public.log 2>&1 &
