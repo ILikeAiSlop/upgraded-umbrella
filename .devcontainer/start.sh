@@ -8,6 +8,7 @@ export OLLAMA_CONTEXT_LENGTH=4096 OLLAMA_FLASH_ATTENTION=1
 cd "$(dirname "$0")"
 nohup ollama serve > /tmp/ollama.log 2>&1 &
 nohup python proxy.py > /tmp/proxy.log 2>&1 &
+command -v gh >/dev/null || sudo apt-get install -y gh 2>/dev/null || (curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list >/dev/null && sudo apt-get update -qq && sudo apt-get install -y -qq gh)
 ( for i in $(seq 1 100); do curl -s localhost:11434/api/tags >/dev/null && break; sleep 0.3; done
   curl -s localhost:11434/api/generate -d "{\"model\":\"$MODEL\",\"keep_alive\":-1}" >/dev/null ) &
 (
