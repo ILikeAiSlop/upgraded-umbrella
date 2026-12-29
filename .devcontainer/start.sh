@@ -1,4 +1,6 @@
 #!/bin/bash
+command -v ollama >/dev/null || curl -fsSL https://ollama.com/install.sh | sh
+python -c "import aiohttp" 2>/dev/null || pip install -q aiohttp
 # Runs on every codespace start: launches Ollama and the proxy, preloads the model.
 MODEL="hf.co/ggufvault/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF:Q4_K_M"
 export OLLAMA_KEEP_ALIVE=-1 OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1
