@@ -1,1 +1,6 @@
-{"portsAttributes":{"8000":{"label":"AI API","onAutoForward":"silent","visibility":"public"}},"postStartCommand":"bash start.sh"}
+{
+  "name": "ollama-backend",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "forwardPorts": [8000],
+  "postStartCommand": "bash .devcontainer/start.sh"
+}
