@@ -1,0 +1,10 @@
+#!/bin/bash
+# Runs on every codespace start: launches Ollama and the proxy, preloads the model.
+MODEL="hf.co/pengsonal/DeepSeek-V4-All-Devices-GGUF:Q3_K_M"
+export OLLAMA_KEEP_ALIVE=-1 OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1
+export OLLAMA_CONTEXT_LENGTH=4096 OLLAMA_FLASH_ATTENTION=1
+cd "$(dirname "$0")"
+nohup ollama serve > /tmp/ollama.log 2>&1 &
+nohup python proxy.py > /tmp/proxy.log 2>&1 &
+( for i in $(seq 1 100); do curl -s localhost:11434/api/tags >/dev/null && break; sleep 0.3; done
+  curl -s localhost:11434/api/generate -d "{\"model\":\"$MODEL\",\"keep_alive\":-1}" >/dev/null ) &
