@@ -2,5 +2,8 @@
   "name": "ollama-backend",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
   "forwardPorts": [8000],
-  "postStartCommand": "bash ${containerWorkspaceFolder}/.devcontainer/start.sh"
+  "portsAttributes": {
+    "8000": { "label": "ai-proxy", "visibility": "public" }
+  },
+  "postStartCommand": "bash .devcontainer/start.sh"
 }
